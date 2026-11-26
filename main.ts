@@ -11,7 +11,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LINE =
-  '// If this looks wrong, it is. It has been wrong since 2019, and the business now depends on it being wrong in exactly this way.';
+  '// Wrong since 2019, and the entire business now depends on it being wrong in exactly this way. Fix it and you own the outage.';
+
+if (LINE.length > 200 || LINE.includes('\n')) {
+  throw new Error('entry must be a single line under 200 characters');
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
